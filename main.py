@@ -26,19 +26,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.head("/", status_code=status.HTTP_200_OK, summary="Health Check (HEAD)")
-async def health_check_head():
-    """
-    Health check endpoint for HEAD requests to verify system status.
-    """
-    return {"status": "ok"}
 
-@app.get("/health", status_code=status.HTTP_200_OK, summary="Health Check (GET)")
-async def health_check_get():
-    """
-    Health check endpoint for GET requests to verify system status.
-    """
-    return {"status": "ok", "message": "Service is running successfully"}
+@app.head("/salud")
+def salud():
+    return {"status": "success", "message": "OK"}
+
+
 
 @app.post("/chat_recomendaciones")
 async def chat(data: data_chat):
